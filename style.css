@@ -1,0 +1,382 @@
+/* ── Reset & base ── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Segoe UI', 'Helvetica Neue', sans-serif;
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── Toolbar ── */
+#toolbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 18px;
+  background: #fff0f5;
+  border-bottom: 2px solid #ffc8dd;
+  box-shadow: 0 2px 8px rgba(255, 150, 180, 0.15);
+  flex-shrink: 0;
+  flex-wrap: wrap;
+  z-index: 100;
+}
+
+#app-title {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #e87ea1;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+}
+
+/* ── Sticker picker ── */
+#sticker-picker {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.sticker-btn {
+  font-size: 1.5rem;
+  background: none;
+  border: 2px solid transparent;
+  border-radius: 12px;
+  padding: 4px 6px;
+  cursor: pointer;
+  transition: transform 0.15s, border-color 0.15s, background 0.15s;
+  line-height: 1;
+}
+
+.sticker-btn:hover {
+  background: #ffe4ef;
+  border-color: #ffc8dd;
+  transform: scale(1.2);
+}
+
+/* ── Toolbar actions (color + comment button) ── */
+#toolbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+
+#toolbar-actions label {
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+
+#bg-color-input {
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  padding: 0;
+  background: none;
+}
+
+#add-comment-btn {
+  background: #ffc8dd;
+  border: none;
+  border-radius: 20px;
+  padding: 6px 14px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #c0446b;
+  cursor: pointer;
+  transition: background 0.15s, transform 0.15s;
+}
+
+#add-comment-btn:hover {
+  background: #ffaacb;
+  transform: scale(1.05);
+}
+
+/* ── Board ── */
+#board {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+  background: #fdf6e3;
+  transition: background-color 0.3s;
+}
+
+/* ── Placed sticker ── */
+.sticker {
+  position: absolute;
+  font-size: 2rem;
+  cursor: grab;
+  user-select: none;
+  line-height: 1;
+  filter: drop-shadow(1px 2px 3px rgba(0,0,0,0.15));
+  transition: transform 0.1s;
+}
+
+.sticker:hover {
+  transform: scale(1.15);
+}
+
+.sticker:active {
+  cursor: grabbing;
+}
+
+/* Delete button that appears on hover */
+.sticker .delete-btn,
+.comment-card .delete-btn {
+  display: none;
+  position: absolute;
+  top: -10px;
+  right: -10px;
+  background: #ff6b8a;
+  color: #fff;
+  border: none;
+  border-radius: 50%;
+  width: 22px;
+  height: 22px;
+  font-size: 0.75rem;
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.2);
+}
+
+.sticker:hover .delete-btn,
+.comment-card:hover .delete-btn {
+  display: flex;
+}
+
+/* ── Comment card ── */
+.comment-card {
+  position: absolute;
+  min-width: 130px;
+  max-width: 240px;
+  background: #fffbe6;
+  border: 2px solid #ffd966;
+  border-radius: 16px;
+  padding: 10px 14px;
+  cursor: grab;
+  box-shadow: 3px 4px 10px rgba(0,0,0,0.1);
+  font-size: 0.9rem;
+  color: #5a4a00;
+  line-height: 1.4;
+  word-break: break-word;
+  user-select: none;
+}
+
+.comment-card:active {
+  cursor: grabbing;
+}
+
+.comment-card .edit-btn {
+  display: none;
+  position: absolute;
+  bottom: -10px;
+  right: 14px;
+  background: #ffd966;
+  border: none;
+  border-radius: 10px;
+  padding: 2px 8px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #5a4a00;
+  cursor: pointer;
+}
+
+.comment-card:hover .edit-btn {
+  display: block;
+}
+
+/* ── Comment modal ── */
+#comment-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 200;
+}
+
+#comment-modal.hidden {
+  display: none;
+}
+
+#comment-modal-inner {
+  background: #fff;
+  border-radius: 20px;
+  padding: 24px;
+  width: 320px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.18);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+#comment-textarea {
+  width: 100%;
+  min-height: 100px;
+  border: 2px solid #ffc8dd;
+  border-radius: 12px;
+  padding: 10px;
+  font-size: 0.95rem;
+  resize: vertical;
+  outline: none;
+  font-family: inherit;
+  color: #333;
+}
+
+#comment-textarea:focus {
+  border-color: #e87ea1;
+}
+
+#comment-modal-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+}
+
+#comment-save-btn {
+  background: #e87ea1;
+  color: #fff;
+  border: none;
+  border-radius: 14px;
+  padding: 8px 20px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+#comment-save-btn:hover {
+  background: #c0446b;
+}
+
+#comment-cancel-btn {
+  background: #f0f0f0;
+  color: #555;
+  border: none;
+  border-radius: 14px;
+  padding: 8px 16px;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+#comment-cancel-btn:hover {
+  background: #ddd;
+}
+
+/* ── Reset button ── */
+#reset-btn {
+  background: #e8e0ff;
+  border: none;
+  border-radius: 20px;
+  padding: 6px 14px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #6d3aed;
+  cursor: pointer;
+  transition: background 0.15s, transform 0.15s;
+}
+
+#reset-btn:hover {
+  background: #d0c4ff;
+  transform: scale(1.05);
+}
+
+/* ── Selected sticker ── */
+.sticker-btn.selected {
+  background: #ffe4ef;
+  border-color: #e87ea1;
+  transform: scale(1.15);
+}
+
+/* ── Grape bunch ── */
+#grape-bunch {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  pointer-events: none;
+}
+
+.stem-wrap {
+  display: flex;
+  justify-content: center;
+}
+
+.stem {
+  width: 5px;
+  height: 32px;
+  background: #65a30d;
+  border-radius: 3px;
+}
+
+#grape-grid {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  pointer-events: all;
+}
+
+.grape-row {
+  display: flex;
+  gap: 8px;
+}
+
+.grape {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: #e9d5ff;
+  border: 3px solid #a855f7;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 1.6rem;
+  line-height: 1;
+  transition: transform 0.15s, background 0.15s, border-color 0.15s;
+  user-select: none;
+}
+
+.grape:hover:not(.filled) {
+  transform: scale(1.12);
+  background: #d8b4fe;
+  border-color: #7c3aed;
+}
+
+.grape.filled {
+  background: #f3e8ff;
+  border-color: #9333ea;
+}
+
+/* ── Complete banner ── */
+#complete-banner {
+  text-align: center;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #6d28d9;
+  padding: 8px 20px;
+  background: #f3e8ff;
+  border-radius: 20px;
+  border: 2px solid #a855f7;
+  pointer-events: none;
+}
+
+.hidden {
+  display: none !important;
+}

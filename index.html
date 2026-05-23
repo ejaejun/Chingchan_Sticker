@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sticker Board</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Toolbar -->
+  <div id="toolbar">
+    <div id="app-title">🍇 Sticker Board</div>
+
+    <div id="sticker-selector-wrap">
+      <span class="selector-label">Sticker</span>
+      <div id="sticker-selector">
+        <!-- Options populated by JS -->
+      </div>
+    </div>
+
+    <div id="toolbar-actions">
+      <label for="bg-color-input" title="Change background color">🎨</label>
+      <input type="color" id="bg-color-input" value="#f5f0fa" />
+      <button id="add-comment-btn">💬 Comment</button>
+      <button id="reset-btn">🔄 Reset</button>
+    </div>
+  </div>
+
+  <!-- Board -->
+  <div id="board">
+
+    <!-- Grape bunch (centered) -->
+    <div id="grape-bunch">
+      <div class="stem-wrap">
+        <div class="stem"></div>
+      </div>
+      <div id="grape-grid">
+        <!-- Rows of 1-2-3-4-5 grapes added by JS -->
+      </div>
+      <div id="complete-banner" class="hidden">🎉 All grapes filled!</div>
+    </div>
+
+    <!-- Comment cards appended here by JS (position: absolute) -->
+
+  </div>
+
+  <!-- Comment modal -->
+  <div id="comment-modal" class="hidden">
+    <div id="comment-modal-inner">
+      <textarea id="comment-textarea" placeholder="Write something cute..."></textarea>
+      <div id="comment-modal-actions">
+        <button id="comment-save-btn">Save</button>
+        <button id="comment-cancel-btn">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="script.js"></script>
+</body>
+</html>
